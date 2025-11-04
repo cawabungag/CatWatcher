@@ -9,7 +9,7 @@ namespace CatWatcher.Device.Services;
 /// <summary>
 /// Background service that monitors PIR motion sensor and triggers camera capture
 /// </summary>
-public class MotionService : BackgroundService, IHostedService
+public class MotionService : BackgroundService
 {
     private readonly ILogger<MotionService> _logger;
     private readonly IOptions<DeviceConfig> _config;
