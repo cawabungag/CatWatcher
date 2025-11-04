@@ -5,7 +5,7 @@ using Serilog;
 using CatWatcher.Device.Services;
 using CatWatcher.Device.Models;
 
-Host.CreateDefaultBuilder(args)
+IHost host = Host.CreateDefaultBuilder(args)
     .UseSystemd()
     .ConfigureAppConfiguration((context, config) =>
     {
@@ -26,6 +26,13 @@ Host.CreateDefaultBuilder(args)
 
         // Register MotionService as a hosted service
         services.AddHostedService<MotionService>();
+
+        // Add test service for manual motion triggering on macOS
+        if (!OperatingSystem.IsLinux())
+        {
+            services.AddHostedService<TestMotionTriggerService>();
+        }
     })
-    .Build()
-    .Run();
+    .Build();
+
+await host.RunAsync();

@@ -36,6 +36,12 @@ public class InferenceService
     {
         try
         {
+            if (!OperatingSystem.IsLinux())
+            {
+                // Mock inference for testing on macOS/Windows
+                return await MockInferenceAsync();
+            }
+
             var session = GetInferenceSession();
 
             // Load and preprocess image
@@ -129,6 +135,20 @@ public class InferenceService
 
     private async Task<(int? catId, float? confidence)> RecognizeCatAsync(Tensor<float> embedding)
     {
+        if (!OperatingSystem.IsLinux())
+        {
+            // Mock cat recognition for testing
+            var mockCats = await _databaseService.GetAllCatsAsync();
+            if (mockCats.Any())
+            {
+                // Return the first cat found with random confidence
+                var random = new Random();
+                var cat = mockCats.First();
+                return (cat.Id, (float)(0.8 + random.NextDouble() * 0.2)); // 0.8-1.0 confidence
+            }
+            return (null, null);
+        }
+
         // This is a simplified implementation
         // In practice, you would:
         // 1. Extract face embedding from the image
@@ -154,6 +174,29 @@ public class InferenceService
         }
 
         return bestMatch != null ? (bestMatch.Id, bestSimilarity) : (null, null);
+    }
+
+    private async Task<(bool hasCat, int? catId, float? confidence)> MockInferenceAsync()
+    {
+        // Mock inference results for testing on macOS/Windows
+        var random = new Random();
+
+        // Randomly simulate detecting a cat (70% chance)
+        var hasCat = random.Next(100) < 70;
+
+        if (hasCat)
+        {
+            // Try to get a cat from the database
+            var cats = await _databaseService.GetAllCatsAsync();
+            if (cats.Any())
+            {
+                var cat = cats[random.Next(cats.Count)];
+                var confidence = (float)(0.6 + random.NextDouble() * 0.4); // 0.6-1.0 confidence
+                return (true, cat.Id, confidence);
+            }
+        }
+
+        return (false, null, null);
     }
 
     private float CosineSimilarity(float[] a, float[] b)

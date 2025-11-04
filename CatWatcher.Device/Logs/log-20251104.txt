@@ -1,0 +1,84 @@
+[2025-11-04 20:59:27 INF] Database initialized at: Data/CatWatcherDevice.db
+[2025-11-04 20:59:27 INF] Starting MotionService...
+[2025-11-04 20:59:27 ERR] Error in MotionService execution
+System.Device.Gpio.Drivers.GpiodException: Exception while calling libgpiod
+ ---> System.DllNotFoundException: Unable to load shared library 'libgpiod.so.3' or one of its dependencies. In order to help diagnose loading problems, consider setting the DYLD_PRINT_LIBRARIES environment variable: 
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3.dylib, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3.dylib' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3.dylib' (no such file)
+dlopen(/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3.dylib, 0x0001): tried: '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3.dylib' (no such file), '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3.dylib' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3.dylib, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3.dylib' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3.dylib' (no such file)
+dlopen(libgpiod.so.3.dylib, 0x0001): tried: 'libgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OSlibgpiod.so.3.dylib' (no such file), '/usr/lib/libgpiod.so.3.dylib' (no such file, not in dyld cache), 'libgpiod.so.3.dylib' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3.dylib, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3.dylib' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3.dylib' (no such file)
+dlopen(/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3.dylib, 0x0001): tried: '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3.dylib' (no such file), '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3.dylib' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3.dylib, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3.dylib' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3.dylib' (no such file)
+dlopen(liblibgpiod.so.3.dylib, 0x0001): tried: 'liblibgpiod.so.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OSliblibgpiod.so.3.dylib' (no such file), '/usr/lib/liblibgpiod.so.3.dylib' (no such file, not in dyld cache), 'liblibgpiod.so.3.dylib' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/libgpiod.so.3' (no such file)
+dlopen(/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3, 0x0001): tried: '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3' (no such file), '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/libgpiod.so.3' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/libgpiod.so.3' (no such file)
+dlopen(libgpiod.so.3, 0x0001): tried: 'libgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OSlibgpiod.so.3' (no such file), '/usr/lib/libgpiod.so.3' (no such file, not in dyld cache), 'libgpiod.so.3' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/runtimes/osx-arm64/native/liblibgpiod.so.3' (no such file)
+dlopen(/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3, 0x0001): tried: '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3' (no such file), '/usr/local/share/dotnet/shared/Microsoft.NETCore.App/8.0.20/liblibgpiod.so.3' (no such file)
+dlopen(/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3, 0x0001): tried: '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3' (no such file), '/Users/cawabunga/CatWatcher/CatWatcher.Device/bin/Debug/net8.0/liblibgpiod.so.3' (no such file)
+dlopen(liblibgpiod.so.3, 0x0001): tried: 'liblibgpiod.so.3' (no such file), '/System/Volumes/Preboot/Cryptexes/OSliblibgpiod.so.3' (no such file), '/usr/lib/liblibgpiod.so.3' (no such file, not in dyld cache), 'liblibgpiod.so.3' (no such file)
+
+   at Interop.LibgpiodV2.gpiod_chip_open(IntPtr path)
+   at System.Device.Gpio.Libgpiod.V2.LibGpiodProxyFactory.<>c__DisplayClass0_0.<CreateChip>b__0()
+   at System.Device.Gpio.Libgpiod.V2.LibGpiodProxyBase.CallLibgpiod[TResult](Func`1 func)
+   --- End of inner exception stack trace ---
+   at System.Device.Gpio.Libgpiod.V2.LibGpiodProxyBase.CallLibgpiod[TResult](Func`1 func)
+   at System.Device.Gpio.Libgpiod.V2.LibGpiodProxyFactory.CreateChip(Int32 chipNumber, String devicePath)
+   at System.Device.Gpio.Libgpiod.V2.LibGpiodProxyFactory.CreateChip(Int32 chipNumber)
+   at System.Device.Gpio.Drivers.LibGpiodV2Driver..ctor(Int32 chipNumber)
+   at System.Device.Gpio.Drivers.UnixDriver.<>c.<Create>b__1_1()
+   at System.Device.Gpio.Drivers.UnixDriver.TryCreate(Func`1 creationAction, UnixDriver& driver)
+   at System.Device.Gpio.Drivers.UnixDriver.Create()
+   at System.Device.Gpio.GpioController.GetBestDriverForBoardOnLinux()
+   at System.Device.Gpio.GpioController.GetBestDriverForBoard()
+   at System.Device.Gpio.GpioController..ctor(PinNumberingScheme numberingScheme)
+   at System.Device.Gpio.GpioController..ctor()
+   at CatWatcher.Device.Services.MotionService.InitializeGpio() in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/MotionService.cs:line 74
+   at CatWatcher.Device.Services.MotionService.ExecuteAsync(CancellationToken stoppingToken) in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/MotionService.cs:line 46
+[2025-11-04 21:03:24 INF] Database initialized at: Data/CatWatcherDevice.db
+[2025-11-04 21:03:24 INF] Starting MotionService...
+[2025-11-04 21:03:24 INF] Mock GPIO initialized for testing. PIR sensor simulation on pin 17
+[2025-11-04 21:03:24 INF] Motion detection started. Waiting for motion...
+[2025-11-04 21:03:24 INF] TestMotionTriggerService started. Press 'M' to simulate motion detection, 'Q' to quit.
+[2025-11-04 21:03:24 ERR] BackgroundService failed
+System.InvalidOperationException: Cannot see if a key has been pressed when either application does not have a console or when console input has been redirected from a file. Try Console.In.Peek.
+   at System.Console.get_KeyAvailable()
+   at CatWatcher.Device.Services.TestMotionTriggerService.<>c__DisplayClass3_0.<<ExecuteAsync>b__0>d.MoveNext() in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/TestMotionTriggerService.cs:line 32
+--- End of stack trace from previous location ---
+   at CatWatcher.Device.Services.TestMotionTriggerService.ExecuteAsync(CancellationToken stoppingToken) in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/TestMotionTriggerService.cs:line 28
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+[2025-11-04 21:03:24 FTL] The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+System.InvalidOperationException: Cannot see if a key has been pressed when either application does not have a console or when console input has been redirected from a file. Try Console.In.Peek.
+   at System.Console.get_KeyAvailable()
+   at CatWatcher.Device.Services.TestMotionTriggerService.<>c__DisplayClass3_0.<<ExecuteAsync>b__0>d.MoveNext() in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/TestMotionTriggerService.cs:line 32
+--- End of stack trace from previous location ---
+   at CatWatcher.Device.Services.TestMotionTriggerService.ExecuteAsync(CancellationToken stoppingToken) in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/TestMotionTriggerService.cs:line 28
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+[2025-11-04 21:03:24 ERR] Error in MotionService execution
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at CatWatcher.Device.Services.MotionService.ExecuteAsync(CancellationToken stoppingToken) in /Users/cawabunga/CatWatcher/CatWatcher.Device/Services/MotionService.cs:line 58
+[2025-11-04 21:03:24 INF] Mock GPIO cleanup completed
+[2025-11-04 21:03:36 INF] Database initialized at: Data/CatWatcherDevice.db
+[2025-11-04 21:03:36 INF] Starting MotionService...
+[2025-11-04 21:03:36 INF] Mock GPIO initialized for testing. PIR sensor simulation on pin 17
+[2025-11-04 21:03:36 INF] Motion detection started. Waiting for motion...
+[2025-11-04 21:03:36 INF] TestMotionTriggerService started in non-interactive mode. Motion will be simulated randomly.
+[2025-11-04 21:05:28 INF] Database initialized at: Data/CatWatcherDevice.db
+[2025-11-04 21:05:28 INF] Starting MotionService...
+[2025-11-04 21:05:28 INF] Mock GPIO initialized for testing. PIR sensor simulation on pin 17
+[2025-11-04 21:05:28 INF] Motion detection started. Waiting for motion...
+[2025-11-04 21:05:28 INF] TestMotionTriggerService started in non-interactive mode. Motion will be simulated randomly.
+[2025-11-04 21:06:20 INF] Motion detected! Capturing image...
+[2025-11-04 21:06:20 INF] Mock image captured: Images/mock_capture_20251104_180620_352.jpg
+[2025-11-04 21:06:20 INF] Event saved with ID: 1
+[2025-11-04 21:06:21 INF] Event 1 uploaded successfully
+[2025-11-04 21:06:21 INF] Motion event processed. Cat detected: false
+[2025-11-04 21:07:07 INF] Simulated motion event #1 triggered
+[2025-11-04 21:07:07 INF] Manually triggering motion detection test...
+[2025-11-04 21:07:07 INF] Motion detected! Capturing image...
+[2025-11-04 21:07:07 INF] Mock image captured: Images/mock_capture_20251104_180707_409.jpg
+[2025-11-04 21:07:07 INF] Event saved with ID: 2
+[2025-11-04 21:07:08 INF] Event 2 uploaded successfully
+[2025-11-04 21:07:08 INF] Motion event processed. Cat detected: false

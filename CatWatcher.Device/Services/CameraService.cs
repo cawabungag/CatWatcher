@@ -28,6 +28,12 @@ public class CameraService
     {
         try
         {
+            if (!OperatingSystem.IsLinux())
+            {
+                // Mock camera capture for testing on macOS/Windows
+                return await MockImageCaptureAsync();
+            }
+
             var capture = GetVideoCapture();
             var frame = new Mat();
 
@@ -41,7 +47,7 @@ public class CameraService
                 Cv2.ImWrite(filepath, frame);
 
                 _logger.LogInformation("Image captured: {Path}", filepath);
-                return filepath;
+                return await Task.FromResult(filepath);
             }
             else
             {
@@ -64,6 +70,12 @@ public class CameraService
     {
         try
         {
+            if (!OperatingSystem.IsLinux())
+            {
+                // Mock video recording for testing on macOS/Windows
+                return await MockVideoRecordingAsync(durationSeconds);
+            }
+
             var capture = GetVideoCapture();
             var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
             var filename = $"video_{timestamp}.mp4";
@@ -102,6 +114,11 @@ public class CameraService
 
     private VideoCapture GetVideoCapture()
     {
+        if (!OperatingSystem.IsLinux())
+        {
+            throw new PlatformNotSupportedException("Camera capture is only supported on Linux platforms");
+        }
+
         if (_videoCapture == null || !_videoCapture.IsOpened())
         {
             _videoCapture = new VideoCapture(_config.Value.CameraIndex);
@@ -116,5 +133,71 @@ public class CameraService
         }
 
         return _videoCapture;
+    }
+
+    private async Task<string> MockImageCaptureAsync()
+    {
+        // Create a mock image for testing purposes
+        var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff");
+        var filename = $"mock_capture_{timestamp}.jpg";
+        var filepath = Path.Combine("Images", filename);
+
+        Directory.CreateDirectory("Images");
+
+        // Create a simple mock image (just a colored rectangle for testing)
+        await CreateMockImageAsync(filepath);
+
+        _logger.LogInformation("Mock image captured: {Path}", filepath);
+        return filepath;
+    }
+
+    private async Task CreateMockImageAsync(string filepath)
+    {
+        // Create a simple mock image without using OpenCV
+        // This is just for testing - in a real implementation you might want to
+        // use a different imaging library or create a more sophisticated mock
+
+        await Task.Run(() =>
+        {
+            // For now, just create an empty file with a .jpg extension
+            // In a real scenario, you might use System.Drawing or another library
+            // to create an actual image file
+            using var fileStream = new FileStream(filepath, FileMode.Create, FileAccess.Write);
+            // Write minimal JPEG header (this won't be a valid image, just for testing)
+            byte[] mockJpegData = {
+                0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01,
+                0x01, 0x01, 0x00, 0x48, 0x00, 0x48, 0x00, 0x00, 0xFF, 0xD9
+            };
+            fileStream.Write(mockJpegData, 0, mockJpegData.Length);
+        });
+    }
+
+    private async Task<string> MockVideoRecordingAsync(int durationSeconds)
+    {
+        // Create a mock video file for testing purposes
+        var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
+        var filename = $"mock_video_{timestamp}.mp4";
+        var filepath = Path.Combine("Videos", filename);
+
+        Directory.CreateDirectory("Videos");
+
+        // Simulate video recording time
+        await Task.Delay(durationSeconds * 1000);
+
+        // Create a mock video file (just an empty file for testing)
+        await Task.Run(() =>
+        {
+            using var fileStream = new FileStream(filepath, FileMode.Create, FileAccess.Write);
+            // Write minimal MP4 header (this won't be a valid video, just for testing)
+            byte[] mockMp4Data = {
+                0x00, 0x00, 0x00, 0x20, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6F, 0x6D,
+                0x00, 0x00, 0x00, 0x01, 0x69, 0x73, 0x6F, 0x6D, 0x61, 0x76, 0x63, 0x31,
+                0x69, 0x73, 0x6F, 0x32, 0x61, 0x76, 0x63, 0x31, 0x6D, 0x70, 0x34, 0x31
+            };
+            fileStream.Write(mockMp4Data, 0, mockMp4Data.Length);
+        });
+
+        _logger.LogInformation("Mock video recorded: {Path}", filepath);
+        return filepath;
     }
 }

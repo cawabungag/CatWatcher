@@ -71,18 +71,42 @@ public class MotionService : BackgroundService
     private void InitializeGpio()
     {
         _pirPin = _config.Value.PirPin;
-        _gpioController = new GpioController();
-        _gpioController.OpenPin(_pirPin, PinMode.Input);
 
-        _logger.LogInformation("GPIO initialized. PIR sensor on pin {Pin}", _pirPin);
+        if (OperatingSystem.IsLinux())
+        {
+            // Real GPIO on Linux (Orange Pi/Raspberry Pi)
+            _gpioController = new GpioController();
+            _gpioController.OpenPin(_pirPin, PinMode.Input);
+            _logger.LogInformation("GPIO initialized. PIR sensor on pin {Pin}", _pirPin);
+        }
+        else
+        {
+            // Mock GPIO for testing on macOS/Windows
+            _gpioController = null;
+            _logger.LogInformation("Mock GPIO initialized for testing. PIR sensor simulation on pin {Pin}", _pirPin);
+        }
     }
 
     private bool DetectMotion()
     {
-        if (_gpioController == null) return false;
+        if (_gpioController == null)
+        {
+            // Simulate motion detection for testing on macOS/Windows
+            // Generate random motion every 30-60 seconds
+            var random = new Random();
+            return random.Next(1800) < 2; // ~2/1800 chance every second = ~1 motion per minute
+        }
 
         var pinValue = _gpioController.Read(_pirPin);
         return pinValue == PinValue.High;
+    }
+
+    /// <summary>
+    /// Public method for testing motion detection (used by TestMotionTriggerService)
+    /// </summary>
+    public async Task TriggerMotionTestAsync()
+    {
+        await HandleMotionDetectedAsync(CancellationToken.None);
     }
 
     private async Task HandleMotionDetectedAsync(CancellationToken stoppingToken)
@@ -127,6 +151,10 @@ public class MotionService : BackgroundService
             _gpioController.ClosePin(_pirPin);
             _gpioController.Dispose();
             _logger.LogInformation("GPIO cleanup completed");
+        }
+        else
+        {
+            _logger.LogInformation("Mock GPIO cleanup completed");
         }
     }
 }
